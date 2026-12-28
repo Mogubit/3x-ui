@@ -15,6 +15,20 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build Frontend
+        run: |
+          if [ -d "web/frontend" ]; then
+            cd web/frontend
+          elif [ -d "internal/web/frontend" ]; then
+            cd internal/web/frontend
+          fi
+          npm ci && npm run build
+
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
