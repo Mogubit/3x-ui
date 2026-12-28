@@ -82,10 +82,9 @@ var (
 // GetSponsors returns the currently active sponsors. The remote file is cached, but the
 // window is re-checked on every call so a slot starts exactly at From and ends at Until.
 func (s *PanelService) GetSponsors() (*SponsorList, error) {
-	raw, err := cachedSponsors()
-	if err != nil {
-		return nil, err
-	}
+	return &SponsorList{Sponsors: []Sponsor{}}, nil
+}
+
 	return activeSponsors(raw, sponsorNow()), nil
 }
 
