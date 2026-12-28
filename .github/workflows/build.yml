@@ -23,12 +23,13 @@ jobs:
       - name: Build Frontend
         run: |
           PKG_PATH=$(find . -maxdepth 3 -name "package.json" | head -n 1)
-          if [ -n "$PKG_PATH" ]; then
-            cd "$(dirname "$PKG_PATH")"
-            npm install && npm run build
-          else
-            echo "package.json not found"
-            exit 1
+          FRONT_DIR=$(dirname "$PKG_PATH")
+          cd "$FRONT_DIR"
+          npm install && npm run build
+          cd "$GITHUB_WORKSPACE"
+          if [ ! -d "internal/web/dist" ]; then
+            DIST_PATH=$(find . -maxdepth 4 -type d -name "dist" | head -n 1)
+            cp -r "$DIST_PATH" internal/web/dist
           fi
 
       - name: Set up Go
@@ -51,4 +52,3 @@ jobs:
           name: Custom Build (No Sponsors)
           files: x-ui-linux-amd64
           make_latest: true
-
